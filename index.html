@@ -16,6 +16,7 @@
     color: #1a1a2e;
     background: #fff;
     line-height: 1.5;
+    overflow-x: hidden;
   }
 
   /* ===== HEADER ===== */
@@ -39,6 +40,7 @@
     font-weight: 700;
     color: #1a1a2e;
     text-decoration: none;
+    cursor: pointer;
   }
 
   .logo-icon {
@@ -67,6 +69,7 @@
     text-decoration: none;
     color: #555;
     font-size: 15px;
+    cursor: pointer;
     transition: color 0.2s;
   }
 
@@ -85,6 +88,10 @@
     color: #1a1a2e;
     font-size: 15px;
     font-weight: 500;
+    cursor: pointer;
+    background: none;
+    border: none;
+    font-family: inherit;
   }
 
   .btn-primary {
@@ -98,6 +105,7 @@
     cursor: pointer;
     text-decoration: none;
     transition: background 0.2s;
+    font-family: inherit;
   }
 
   .btn-primary:hover {
@@ -150,6 +158,7 @@
     cursor: pointer;
     text-decoration: none;
     transition: background 0.2s;
+    font-family: inherit;
   }
 
   .btn-find:hover {
@@ -176,6 +185,8 @@
     align-items: center;
     justify-content: space-between;
     margin-bottom: 20px;
+    flex-wrap: wrap;
+    gap: 12px;
   }
 
   .hero-card-title {
@@ -210,12 +221,22 @@
     background: #fff;
     cursor: pointer;
     color: #555;
+    font-family: inherit;
+    transition: all 0.2s;
+  }
+
+  .hero-card-actions button:hover {
+    background: #f5f5f5;
   }
 
   .hero-card-actions button.analyze {
     background: #1a1a2e;
     color: #fff;
     border-color: #1a1a2e;
+  }
+
+  .hero-card-actions button.analyze:hover {
+    background: #2d2d4e;
   }
 
   .progress-label {
@@ -237,6 +258,7 @@
     width: 85%;
     background: #4a9;
     border-radius: 3px;
+    transition: width 1s ease;
   }
 
   .analysis-grid {
@@ -252,20 +274,9 @@
     line-height: 1.5;
   }
 
-  .analysis-item.safe {
-    background: #e8f5e9;
-    color: #2e7d32;
-  }
-
-  .analysis-item.warning {
-    background: #fff8e1;
-    color: #f57f17;
-  }
-
-  .analysis-item.risk {
-    background: #fce4ec;
-    color: #c62828;
-  }
+  .analysis-item.safe { background: #e8f5e9; color: #2e7d32; }
+  .analysis-item.warning { background: #fff8e1; color: #f57f17; }
+  .analysis-item.risk { background: #fce4ec; color: #c62828; }
 
   .analysis-item .label {
     font-weight: 700;
@@ -334,9 +345,9 @@
     font-size: 22px;
   }
 
-  .feature-icon.green { background: #e8f5e9; color: #2e7d32; }
-  .feature-icon.orange { background: #fff3e0; color: #e65100; }
-  .feature-icon.red { background: #fce4ec; color: #c62828; }
+  .feature-icon.green { background: #e8f5e9; }
+  .feature-icon.orange { background: #fff3e0; }
+  .feature-icon.red { background: #fce4ec; }
 
   .feature-card h3 {
     font-size: 18px;
@@ -391,11 +402,13 @@
     border: 1px solid #e0e0e0;
     border-radius: 14px;
     overflow: hidden;
-    transition: box-shadow 0.2s;
+    transition: box-shadow 0.2s, transform 0.2s;
+    cursor: pointer;
   }
 
   .template-card:hover {
     box-shadow: 0 4px 16px rgba(0,0,0,0.08);
+    transform: translateY(-2px);
   }
 
   .template-preview {
@@ -467,10 +480,6 @@
     gap: 4px;
   }
 
-  .template-info .select-link:hover {
-    color: #444;
-  }
-
   .templates-footer {
     display: flex;
     align-items: center;
@@ -490,6 +499,7 @@
     cursor: pointer;
     text-decoration: none;
     transition: background 0.2s;
+    font-family: inherit;
   }
 
   .btn-outline:hover {
@@ -563,6 +573,7 @@
     display: flex;
     align-items: center;
     gap: 16px;
+    flex-wrap: wrap;
   }
 
   .btn-dark {
@@ -576,6 +587,7 @@
     cursor: pointer;
     text-decoration: none;
     transition: background 0.2s;
+    font-family: inherit;
   }
 
   .btn-dark:hover {
@@ -593,6 +605,7 @@
     cursor: pointer;
     text-decoration: none;
     transition: background 0.2s;
+    font-family: inherit;
   }
 
   .btn-white:hover {
@@ -603,6 +616,7 @@
     color: rgba(255,255,255,0.7);
     font-size: 14px;
     text-decoration: none;
+    cursor: pointer;
   }
 
   .cta-card.dark .cta-link:hover {
@@ -678,6 +692,8 @@
     display: flex;
     justify-content: space-between;
     margin-bottom: 40px;
+    flex-wrap: wrap;
+    gap: 32px;
   }
 
   .footer-brand h3 {
@@ -694,6 +710,7 @@
   .footer-links {
     display: flex;
     gap: 80px;
+    flex-wrap: wrap;
   }
 
   .footer-col h4 {
@@ -709,6 +726,7 @@
     color: rgba(255,255,255,0.6);
     text-decoration: none;
     margin-bottom: 12px;
+    cursor: pointer;
     transition: color 0.2s;
   }
 
@@ -723,6 +741,524 @@
     padding-top: 24px;
     font-size: 13px;
     color: rgba(255,255,255,0.4);
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  /* ===== MODAL ===== */
+  .modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.5);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+    padding: 20px;
+    backdrop-filter: blur(4px);
+  }
+
+  .modal-overlay.active {
+    display: flex;
+    animation: fadeIn 0.2s ease;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+
+  .modal {
+    background: #fff;
+    border-radius: 16px;
+    padding: 32px;
+    max-width: 500px;
+    width: 100%;
+    max-height: 90vh;
+    overflow-y: auto;
+    position: relative;
+    animation: slideUp 0.25s ease;
+  }
+
+  .modal.large {
+    max-width: 720px;
+  }
+
+  @keyframes slideUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .modal-close {
+    position: absolute;
+    top: 16px;
+    right: 16px;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    border: none;
+    background: #f0f0f0;
+    cursor: pointer;
+    font-size: 18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.2s;
+  }
+
+  .modal-close:hover {
+    background: #e0e0e0;
+  }
+
+  .modal h2 {
+    font-size: 24px;
+    font-weight: 800;
+    margin-bottom: 8px;
+  }
+
+  .modal .subtitle {
+    color: #777;
+    font-size: 14px;
+    margin-bottom: 24px;
+  }
+
+  .form-group {
+    margin-bottom: 16px;
+  }
+
+  .form-group label {
+    display: block;
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 6px;
+    color: #333;
+  }
+
+  .form-group input,
+  .form-group textarea,
+  .form-group select {
+    width: 100%;
+    padding: 12px 14px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    font-size: 14px;
+    font-family: inherit;
+    transition: border-color 0.2s;
+  }
+
+  .form-group input:focus,
+  .form-group textarea:focus,
+  .form-group select:focus {
+    outline: none;
+    border-color: #1a1a2e;
+  }
+
+  .form-group textarea {
+    resize: vertical;
+    min-height: 100px;
+  }
+
+  .modal-actions {
+    display: flex;
+    gap: 12px;
+    margin-top: 24px;
+    flex-wrap: wrap;
+  }
+
+  .modal-actions .btn-primary {
+    flex: 1;
+    min-width: 140px;
+    padding: 12px 24px;
+  }
+
+  .modal-actions .btn-secondary {
+    flex: 1;
+    min-width: 140px;
+    padding: 12px 24px;
+    background: #f0f0f0;
+    color: #1a1a2e;
+    border: none;
+    border-radius: 8px;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    font-family: inherit;
+  }
+
+  .modal-actions .btn-secondary:hover {
+    background: #e0e0e0;
+  }
+
+  /* ===== UPLOAD ZONE ===== */
+  .upload-zone {
+    border: 2px dashed #ccc;
+    border-radius: 12px;
+    padding: 40px 24px;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.2s;
+    background: #fafafa;
+    margin-bottom: 16px;
+  }
+
+  .upload-zone:hover,
+  .upload-zone.dragover {
+    border-color: #1a1a2e;
+    background: #f0f0f5;
+  }
+
+  .upload-zone .upload-icon {
+    font-size: 48px;
+    margin-bottom: 12px;
+  }
+
+  .upload-zone h3 {
+    font-size: 18px;
+    font-weight: 700;
+    margin-bottom: 8px;
+  }
+
+  .upload-zone p {
+    font-size: 14px;
+    color: #888;
+  }
+
+  .upload-zone .browse-link {
+    color: #1a1a2e;
+    font-weight: 600;
+    text-decoration: underline;
+  }
+
+  .uploaded-file {
+    display: none;
+    align-items: center;
+    gap: 12px;
+    padding: 14px 16px;
+    background: #f5f5f7;
+    border-radius: 10px;
+    margin-bottom: 16px;
+  }
+
+  .uploaded-file.active {
+    display: flex;
+  }
+
+  .uploaded-file .file-icon {
+    width: 40px;
+    height: 40px;
+    background: #1a1a2e;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    font-size: 18px;
+    flex-shrink: 0;
+  }
+
+  .uploaded-file .file-info {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .uploaded-file .file-name {
+    font-weight: 600;
+    font-size: 14px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .uploaded-file .file-size {
+    font-size: 12px;
+    color: #888;
+  }
+
+  .uploaded-file .file-remove {
+    background: none;
+    border: none;
+    color: #c62828;
+    cursor: pointer;
+    font-size: 20px;
+    padding: 4px 8px;
+  }
+
+  /* ===== ANALYZING STATE ===== */
+  .analyzing {
+    display: none;
+    text-align: center;
+    padding: 24px;
+  }
+
+  .analyzing.active {
+    display: block;
+  }
+
+  .spinner {
+    width: 48px;
+    height: 48px;
+    border: 4px solid #eee;
+    border-top-color: #1a1a2e;
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+    margin: 0 auto 16px;
+  }
+
+  @keyframes spin {
+    to { transform: rotate(360deg); }
+  }
+
+  .analyzing p {
+    font-size: 15px;
+    color: #555;
+  }
+
+  /* ===== TOAST ===== */
+  .toast-container {
+    position: fixed;
+    top: 80px;
+    right: 24px;
+    z-index: 2000;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .toast {
+    background: #1a1a2e;
+    color: #fff;
+    padding: 14px 20px;
+    border-radius: 10px;
+    font-size: 14px;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.15);
+    animation: toastIn 0.3s ease;
+    max-width: 320px;
+  }
+
+  .toast.success { background: #2e7d32; }
+  .toast.error { background: #c62828; }
+  .toast.warning { background: #f57f17; }
+
+  @keyframes toastIn {
+    from { opacity: 0; transform: translateX(40px); }
+    to { opacity: 1; transform: translateX(0); }
+  }
+
+  /* ===== ANALYSIS PAGE ===== */
+  .analysis-page {
+    display: none;
+    padding: 48px;
+    max-width: 1280px;
+    margin: 0 auto;
+  }
+
+  .analysis-page.active {
+    display: block;
+  }
+
+  .analysis-page-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 32px;
+    flex-wrap: wrap;
+    gap: 16px;
+  }
+
+  .back-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: #1a1a2e;
+    font-weight: 600;
+    cursor: pointer;
+    background: none;
+    border: none;
+    font-family: inherit;
+    font-size: 15px;
+  }
+
+  .back-link:hover {
+    color: #555;
+  }
+
+  .analysis-results {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+  }
+
+  .analysis-results .doc-preview {
+    background: #fff;
+    border: 1px solid #e0e0e0;
+    border-radius: 16px;
+    padding: 28px;
+  }
+
+  .analysis-results .doc-preview h3 {
+    font-size: 18px;
+    font-weight: 700;
+    margin-bottom: 16px;
+  }
+
+  .analysis-results .doc-text {
+    font-size: 14px;
+    color: #555;
+    line-height: 1.7;
+    white-space: pre-wrap;
+    max-height: 400px;
+    overflow-y: auto;
+    padding: 16px;
+    background: #fafafa;
+    border-radius: 8px;
+  }
+
+  .analysis-results .findings {
+    background: #fff;
+    border: 1px solid #e0e0e0;
+    border-radius: 16px;
+    padding: 28px;
+  }
+
+  .analysis-results .findings h3 {
+    font-size: 18px;
+    font-weight: 700;
+    margin-bottom: 16px;
+  }
+
+  .findings-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .finding-item {
+    padding: 14px;
+    border-radius: 10px;
+    font-size: 14px;
+    line-height: 1.5;
+  }
+
+  .finding-item.safe { background: #e8f5e9; color: #2e7d32; }
+  .finding-item.warning { background: #fff8e1; color: #f57f17; }
+  .finding-item.risk { background: #fce4ec; color: #c62828; }
+
+  .finding-item .label {
+    font-weight: 700;
+    margin-bottom: 4px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .summary-stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin-bottom: 24px;
+  }
+
+  .stat-box {
+    padding: 16px;
+    border-radius: 10px;
+    text-align: center;
+  }
+
+  .stat-box.safe { background: #e8f5e9; }
+  .stat-box.warning { background: #fff8e1; }
+  .stat-box.risk { background: #fce4ec; }
+
+  .stat-box .stat-num {
+    font-size: 28px;
+    font-weight: 800;
+  }
+
+  .stat-box.safe .stat-num { color: #2e7d32; }
+  .stat-box.warning .stat-num { color: #f57f17; }
+  .stat-box.risk .stat-num { color: #c62828; }
+
+  .stat-box .stat-label {
+    font-size: 12px;
+    color: #666;
+    margin-top: 4px;
+  }
+
+  /* ===== TEMPLATES PAGE ===== */
+  .templates-page {
+    display: none;
+    padding: 48px;
+    max-width: 1280px;
+    margin: 0 auto;
+  }
+
+  .templates-page.active {
+    display: block;
+  }
+
+  .templates-page-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 24px;
+  }
+
+  .templates-page .template-card {
+    cursor: pointer;
+  }
+
+  /* ===== RESPONSIVE ===== */
+  @media (max-width: 1024px) {
+    .templates-grid {
+      grid-template-columns: repeat(3, 1fr);
+    }
+    .hero {
+      flex-direction: column;
+    }
+    .hero-card {
+      max-width: 100%;
+    }
+  }
+
+  @media (max-width: 768px) {
+    header {
+      padding: 16px 20px;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    nav {
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .hero, .features, .templates, .cta-section, .steps, .analysis-page, .templates-page {
+      padding-left: 20px;
+      padding-right: 20px;
+    }
+    .hero-content h1 {
+      font-size: 32px;
+    }
+    .features-grid, .steps-grid, .cta-grid, .analysis-results {
+      grid-template-columns: 1fr;
+    }
+    .templates-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+    .analysis-grid {
+      grid-template-columns: 1fr;
+    }
+    footer {
+      padding: 32px 20px;
+    }
+    .footer-links {
+      gap: 40px;
+    }
+  }
+
+  @media (max-width: 480px) {
+    .templates-grid {
+      grid-template-columns: 1fr;
+    }
+    .summary-stats {
+      grid-template-columns: 1fr;
+    }
   }
 </style>
 </head>
@@ -730,31 +1266,34 @@
 
 <!-- HEADER -->
 <header>
-  <a href="#" class="logo">
+  <a class="logo" onclick="showHome()">
     <div class="logo-icon">
       <svg viewBox="0 0 24 24"><path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4z"/></svg>
     </div>
     Honest Contract
   </a>
   <nav>
-    <a href="#">Возможности</a>
-    <a href="#">Тарифы</a>
-    <a href="#">Как это работает</a>
-    <a href="#">Шаблоны</a>
-    <a href="#">Для бизнеса</a>
+    <a onclick="scrollToSection('features')">Возможности</a>
+    <a onclick="openModal('pricing')">Тарифы</a>
+    <a onclick="scrollToSection('steps')">Как это работает</a>
+    <a onclick="showTemplatesPage()">Шаблоны</a>
+    <a onclick="openModal('business')">Для бизнеса</a>
   </nav>
   <div class="header-actions">
-    <a href="#" class="btn-login">Войти</a>
-    <a href="#" class="btn-primary">Начать</a>
+    <button class="btn-login" onclick="openModal('login')">Войти</button>
+    <button class="btn-primary" onclick="openModal('register')">Начать</button>
   </div>
 </header>
+
+<!-- HOME PAGE -->
+<div id="homePage">
 
 <!-- HERO -->
 <section class="hero">
   <div class="hero-content">
     <h1>Проверь договор перед подписанием</h1>
     <p>Разбираем сложные пункты на простые условия. Найди риски и скачай безопасный шаблон за 2 минуты.</p>
-    <a href="#" class="btn-find">Найти договор <span class="arrow">→</span></a>
+    <button class="btn-find" onclick="openModal('upload')">Найти договор <span class="arrow">→</span></button>
   </div>
   <div class="hero-card">
     <div class="hero-card-header">
@@ -763,16 +1302,16 @@
         Соглашение о неразглашении
       </div>
       <div class="hero-card-actions">
-        <button>Поделиться</button>
-        <button>Скачать</button>
-        <button class="analyze">Анализ</button>
+        <button onclick="shareDocument()">Поделиться</button>
+        <button onclick="downloadDocument()">Скачать</button>
+        <button class="analyze" onclick="rerunAnalysis()">Анализ</button>
       </div>
     </div>
-    <div class="progress-label">Анализ завершён на 85%</div>
+    <div class="progress-label">Анализ завершён на <span id="progressPercent">85</span>%</div>
     <div class="progress-bar">
-      <div class="progress-bar-fill"></div>
+      <div class="progress-bar-fill" id="progressFill"></div>
     </div>
-    <div class="analysis-grid">
+    <div class="analysis-grid" id="analysisGrid">
       <div class="analysis-item safe">
         <div class="label"><span class="icon">✓</span> Безопасно</div>
         Получающая сторона обязуется хранить полученную информацию в тайне в течение всего срока действия соглашения.
@@ -802,7 +1341,7 @@
 </section>
 
 <!-- FEATURES -->
-<section class="features">
+<section class="features" id="features">
   <div class="features-inner">
     <h2>Работайте с договорами проще</h2>
     <div class="features-grid">
@@ -826,13 +1365,13 @@
 </section>
 
 <!-- TEMPLATES -->
-<section class="templates">
+<section class="templates" id="templates">
   <div class="section-label">ШАБЛОНЫ ДОГОВОРОВ</div>
   <h2>Нужный договор — под рукой</h2>
   <p class="templates-subtitle">Выберите основу для сделки. Условия и реквизиты можно адаптировать под вашу ситуацию.</p>
 
   <div class="templates-grid">
-    <div class="template-card">
+    <div class="template-card" onclick="openTemplateModal('Купля-продажа')">
       <div class="template-preview">
         <div class="mini-doc">
           <div class="doc-title">Договор купли-продажи</div>
@@ -844,11 +1383,11 @@
       <div class="template-info">
         <h3>Купля-продажа</h3>
         <p>Передача имущества и порядок расчётов</p>
-        <a href="#" class="select-link">Выбрать шаблон →</a>
+        <a class="select-link">Выбрать шаблон →</a>
       </div>
     </div>
 
-    <div class="template-card">
+    <div class="template-card" onclick="openTemplateModal('Аренда')">
       <div class="template-preview">
         <div class="mini-doc">
           <div class="doc-title">Договор аренды</div>
@@ -860,11 +1399,11 @@
       <div class="template-info">
         <h3>Аренда</h3>
         <p>Срок, арендная плата и обязанности сторон</p>
-        <a href="#" class="select-link">Выбрать шаблон →</a>
+        <a class="select-link">Выбрать шаблон →</a>
       </div>
     </div>
 
-    <div class="template-card">
+    <div class="template-card" onclick="openTemplateModal('Неразглашение (NDA)')">
       <div class="template-preview">
         <div class="mini-doc">
           <div class="doc-title">Соглашение о неразглашении</div>
@@ -876,11 +1415,11 @@
       <div class="template-info">
         <h3>Неразглашение (NDA)</h3>
         <p>Конфиденциальность и защита информации</p>
-        <a href="#" class="select-link">Выбрать шаблон →</a>
+        <a class="select-link">Выбрать шаблон →</a>
       </div>
     </div>
 
-    <div class="template-card">
+    <div class="template-card" onclick="openTemplateModal('Оказание услуг')">
       <div class="template-preview">
         <div class="mini-doc">
           <div class="doc-title">Договор оказания услуг</div>
@@ -892,11 +1431,11 @@
       <div class="template-info">
         <h3>Оказание услуг</h3>
         <p>Объём работ, оплата и приёмка результата</p>
-        <a href="#" class="select-link">Выбрать шаблон →</a>
+        <a class="select-link">Выбрать шаблон →</a>
       </div>
     </div>
 
-    <div class="template-card">
+    <div class="template-card" onclick="openTemplateModal('Заём')">
       <div class="template-preview">
         <div class="mini-doc">
           <div class="doc-title">Договор займа</div>
@@ -908,13 +1447,13 @@
       <div class="template-info">
         <h3>Заём</h3>
         <p>Сумма, проценты и порядок возврата</p>
-        <a href="#" class="select-link">Выбрать шаблон →</a>
+        <a class="select-link">Выбрать шаблон →</a>
       </div>
     </div>
   </div>
 
   <div class="templates-footer">
-    <a href="#" class="btn-outline">Открыть каталог шаблонов</a>
+    <button class="btn-outline" onclick="showTemplatesPage()">Открыть каталог шаблонов</button>
     <span class="note">5 видов договоров • Редактируемые документы</span>
   </div>
 </section>
@@ -926,22 +1465,22 @@
       <div class="cta-label">У вас уже есть договор</div>
       <h2>Проверьте документ перед подписанием</h2>
       <p>Юрист разберёт условия, отметит спорные пункты и предложит формулировки для защиты ваших интересов.</p>
-      <a href="#" class="btn-dark">Заказать проверку документа</a>
+      <button class="btn-dark" onclick="openModal('check')">Заказать проверку документа</button>
     </div>
     <div class="cta-card dark">
       <div class="cta-label">Договор под вашу ситуацию</div>
       <h2>Нужен договор под вашу задачу?</h2>
       <p>Обсудите сделку с юристом и закажите составление договора с учётом ваших условий и договорённостей.</p>
       <div class="cta-actions">
-        <a href="#" class="btn-white">Связаться с юристом</a>
-        <a href="#" class="cta-link">Для составления договора</a>
+        <button class="btn-white" onclick="openModal('lawyer')">Связаться с юристом</button>
+        <a class="cta-link" onclick="openModal('lawyer')">Для составления договора</a>
       </div>
     </div>
   </div>
 </section>
 
 <!-- STEPS -->
-<section class="steps">
+<section class="steps" id="steps">
   <h2>От шаблона до вашей версии договора</h2>
   <div class="steps-grid">
     <div class="step">
@@ -969,6 +1508,56 @@
   <p class="steps-note">Шаблон — отправная точка, а не гарантия юридической безопасности. Проверьте применимость условий к вашей сделке.</p>
 </section>
 
+</div>
+
+<!-- ANALYSIS PAGE -->
+<div id="analysisPage" class="analysis-page">
+  <div class="analysis-page-header">
+    <button class="back-link" onclick="showHome()">← Назад на главную</button>
+    <div style="display:flex; gap:12px; flex-wrap:wrap;">
+      <button class="btn-outline" onclick="downloadAnalysis()">📥 Скачать отчёт</button>
+      <button class="btn-primary" onclick="openModal('upload')">📄 Загрузить новый</button>
+    </div>
+  </div>
+
+  <div class="summary-stats">
+    <div class="stat-box safe">
+      <div class="stat-num" id="statSafe">0</div>
+      <div class="stat-label">Безопасных пунктов</div>
+    </div>
+    <div class="stat-box warning">
+      <div class="stat-num" id="statWarning">0</div>
+      <div class="stat-label">Требуют внимания</div>
+    </div>
+    <div class="stat-box risk">
+      <div class="stat-num" id="statRisk">0</div>
+      <div class="stat-label">Рисков</div>
+    </div>
+  </div>
+
+  <div class="analysis-results">
+    <div class="doc-preview">
+      <h3 id="analysisDocTitle">Загруженный документ</h3>
+      <div class="doc-text" id="analysisDocText">Текст документа появится здесь после загрузки и анализа.</div>
+    </div>
+    <div class="findings">
+      <h3>Результаты анализа</h3>
+      <div class="findings-list" id="findingsList"></div>
+    </div>
+  </div>
+</div>
+
+<!-- TEMPLATES PAGE -->
+<div id="templatesPage" class="templates-page">
+  <div class="analysis-page-header">
+    <button class="back-link" onclick="showHome()">← Назад на главную</button>
+    <button class="btn-primary" onclick="openModal('upload')">📄 Загрузить документ</button>
+  </div>
+  <h2 style="font-size:32px; font-weight:800; margin-bottom:8px;">Каталог шаблонов</h2>
+  <p style="color:#777; margin-bottom:32px;">Выберите тип договора и заполните условия под вашу ситуацию</p>
+  <div class="templates-page-grid" id="templatesPageGrid"></div>
+</div>
+
 <!-- FOOTER -->
 <footer>
   <div class="footer-inner">
@@ -980,11 +1569,13 @@
       <div class="footer-links">
         <div class="footer-col">
           <h4>Каталог шаблонов</h4>
-          <a href="#">Помощь юриста</a>
+          <a onclick="showTemplatesPage()">Все шаблоны</a>
+          <a onclick="openModal('lawyer')">Помощь юриста</a>
         </div>
         <div class="footer-col">
           <h4>Проверка документа</h4>
-          <a href="#">Конфиденциальность</a>
+          <a onclick="openModal('check')">Заказать проверку</a>
+          <a onclick="openModal('privacy')">Конфиденциальность</a>
         </div>
       </div>
     </div>
@@ -994,6 +1585,738 @@
     </div>
   </div>
 </footer>
+
+<!-- TOAST CONTAINER -->
+<div class="toast-container" id="toastContainer"></div>
+
+<!-- MODAL: LOGIN -->
+<div class="modal-overlay" id="modal-login">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal('login')">✕</button>
+    <h2>Вход в аккаунт</h2>
+    <p class="subtitle">Войдите, чтобы сохранить ваши документы</p>
+    <div class="form-group">
+      <label>Email</label>
+      <input type="email" id="loginEmail" placeholder="you@example.com">
+    </div>
+    <div class="form-group">
+      <label>Пароль</label>
+      <input type="password" id="loginPassword" placeholder="••••••••">
+    </div>
+    <div class="modal-actions">
+      <button class="btn-secondary" onclick="closeModal('login')">Отмена</button>
+      <button class="btn-primary" onclick="handleLogin()">Войти</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL: REGISTER -->
+<div class="modal-overlay" id="modal-register">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal('register')">✕</button>
+    <h2>Создать аккаунт</h2>
+    <p class="subtitle">Начните проверять договоры за 2 минуты</p>
+    <div class="form-group">
+      <label>Имя</label>
+      <input type="text" id="regName" placeholder="Иван Иванов">
+    </div>
+    <div class="form-group">
+      <label>Email</label>
+      <input type="email" id="regEmail" placeholder="you@example.com">
+    </div>
+    <div class="form-group">
+      <label>Пароль</label>
+      <input type="password" id="regPassword" placeholder="Минимум 8 символов">
+    </div>
+    <div class="modal-actions">
+      <button class="btn-secondary" onclick="closeModal('register')">Отмена</button>
+      <button class="btn-primary" onclick="handleRegister()">Создать аккаунт</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL: UPLOAD -->
+<div class="modal-overlay" id="modal-upload">
+  <div class="modal large">
+    <button class="modal-close" onclick="closeModal('upload')">✕</button>
+    <h2>Загрузить документ</h2>
+    <p class="subtitle">Поддерживаются PDF, DOCX, TXT (до 10 МБ)</p>
+
+    <div class="upload-zone" id="uploadZone" onclick="document.getElementById('fileInput').click()">
+      <div class="upload-icon">📤</div>
+      <h3>Перетащите файл сюда</h3>
+      <p>или <span class="browse-link">выберите на компьютере</span></p>
+      <input type="file" id="fileInput" accept=".pdf,.doc,.docx,.txt" style="display:none" onchange="handleFileSelect(event)">
+    </div>
+
+    <div class="uploaded-file" id="uploadedFile">
+      <div class="file-icon">📄</div>
+      <div class="file-info">
+        <div class="file-name" id="fileName">document.pdf</div>
+        <div class="file-size" id="fileSize">1.2 МБ</div>
+      </div>
+      <button class="file-remove" onclick="removeFile()" title="Удалить">✕</button>
+    </div>
+
+    <div class="analyzing" id="analyzingState">
+      <div class="spinner"></div>
+      <p id="analyzingText">Анализируем документ...</p>
+    </div>
+
+    <div class="modal-actions" id="uploadActions">
+      <button class="btn-secondary" onclick="closeModal('upload')">Отмена</button>
+      <button class="btn-primary" id="analyzeBtn" onclick="startAnalysis()" disabled>Начать анализ</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL: TEMPLATE -->
+<div class="modal-overlay" id="modal-template">
+  <div class="modal large">
+    <button class="modal-close" onclick="closeModal('template')">✕</button>
+    <h2 id="templateTitle">Шаблон договора</h2>
+    <p class="subtitle">Заполните условия под вашу ситуацию</p>
+
+    <div class="form-group">
+      <label>Сторона 1 (например, Продавец)</label>
+      <input type="text" id="tplParty1" placeholder="ФИО или название организации">
+    </div>
+    <div class="form-group">
+      <label>Сторона 2 (например, Покупатель)</label>
+      <input type="text" id="tplParty2" placeholder="ФИО или название организации">
+    </div>
+    <div class="form-group">
+      <label>Предмет договора</label>
+      <textarea id="tplSubject" placeholder="Опишите предмет сделки"></textarea>
+    </div>
+    <div class="form-group">
+      <label>Срок действия</label>
+      <input type="text" id="tplTerm" placeholder="Например: 12 месяцев">
+    </div>
+    <div class="form-group">
+      <label>Сумма / условия оплаты</label>
+      <input type="text" id="tplPrice" placeholder="Например: 100 000 ₽">
+    </div>
+
+    <div class="modal-actions">
+      <button class="btn-secondary" onclick="closeModal('template')">Отмена</button>
+      <button class="btn-primary" onclick="generateTemplate()">Создать договор</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL: CHECK -->
+<div class="modal-overlay" id="modal-check">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal('check')">✕</button>
+    <h2>Заказать проверку</h2>
+    <p class="subtitle">Юрист проверит ваш документ в течение 24 часов</p>
+    <div class="form-group">
+      <label>Ваше имя</label>
+      <input type="text" id="checkName" placeholder="Иван Иванов">
+    </div>
+    <div class="form-group">
+      <label>Email</label>
+      <input type="email" id="checkEmail" placeholder="you@example.com">
+    </div>
+    <div class="form-group">
+      <label>Телефон</label>
+      <input type="tel" id="checkPhone" placeholder="+7 (___) ___-__-__">
+    </div>
+    <div class="form-group">
+      <label>Комментарий</label>
+      <textarea id="checkComment" placeholder="Опишите вашу ситуацию"></textarea>
+    </div>
+    <div class="modal-actions">
+      <button class="btn-secondary" onclick="closeModal('check')">Отмена</button>
+      <button class="btn-primary" onclick="submitCheck()">Отправить заявку</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL: LAWYER -->
+<div class="modal-overlay" id="modal-lawyer">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal('lawyer')">✕</button>
+    <h2>Связаться с юристом</h2>
+    <p class="subtitle">Обсудим вашу задачу и подготовим договор</p>
+    <div class="form-group">
+      <label>Ваше имя</label>
+      <input type="text" id="lawyerName" placeholder="Иван Иванов">
+    </div>
+    <div class="form-group">
+      <label>Email или телефон</label>
+      <input type="text" id="lawyerContact" placeholder="you@example.com или +7...">
+    </div>
+    <div class="form-group">
+      <label>Опишите задачу</label>
+      <textarea id="lawyerTask" placeholder="Какой договор вам нужен?"></textarea>
+    </div>
+    <div class="modal-actions">
+      <button class="btn-secondary" onclick="closeModal('lawyer')">Отмена</button>
+      <button class="btn-primary" onclick="submitLawyer()">Отправить</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL: BUSINESS -->
+<div class="modal-overlay" id="modal-business">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal('business')">✕</button>
+    <h2>Для бизнеса</h2>
+    <p class="subtitle">Корпоративные решения для команд</p>
+    <div class="form-group">
+      <label>Название компании</label>
+      <input type="text" id="bizCompany" placeholder="ООО «Компания»">
+    </div>
+    <div class="form-group">
+      <label>Рабочий email</label>
+      <input type="email" id="bizEmail" placeholder="work@company.com">
+    </div>
+    <div class="form-group">
+      <label>Количество сотрудников</label>
+      <select id="bizSize">
+        <option>1–10</option>
+        <option>11–50</option>
+        <option>51–200</option>
+        <option>200+</option>
+      </select>
+    </div>
+    <div class="modal-actions">
+      <button class="btn-secondary" onclick="closeModal('business')">Отмена</button>
+      <button class="btn-primary" onclick="submitBusiness()">Получить предложение</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL: PRICING -->
+<div class="modal-overlay" id="modal-pricing">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal('pricing')">✕</button>
+    <h2>Тарифы</h2>
+    <p class="subtitle">Выберите подходящий план</p>
+    <div style="display:flex; flex-direction:column; gap:16px; margin-bottom:24px;">
+      <div style="padding:20px; border:2px solid #e0e0e0; border-radius:12px;">
+        <div style="font-weight:700; font-size:18px;">Бесплатный</div>
+        <div style="color:#888; font-size:14px; margin:8px 0;">3 анализа в месяц</div>
+        <div style="font-size:24px; font-weight:800;">0 ₽<span style="font-size:14px; font-weight:400; color:#888;">/мес</span></div>
+      </div>
+      <div style="padding:20px; border:2px solid #1a1a2e; border-radius:12px; background:#f5f5fa;">
+        <div style="font-weight:700; font-size:18px;">Профессиональный</div>
+        <div style="color:#888; font-size:14px; margin:8px 0;">Безлимитные анализы + шаблоны</div>
+        <div style="font-size:24px; font-weight:800;">990 ₽<span style="font-size:14px; font-weight:400; color:#888;">/мес</span></div>
+      </div>
+      <div style="padding:20px; border:2px solid #e0e0e0; border-radius:12px;">
+        <div style="font-weight:700; font-size:18px;">Бизнес</div>
+        <div style="color:#888; font-size:14px; margin:8px 0;">Для команд от 5 человек</div>
+        <div style="font-size:24px; font-weight:800;">По запросу</div>
+      </div>
+    </div>
+    <div class="modal-actions">
+      <button class="btn-secondary" onclick="closeModal('pricing')">Закрыть</button>
+      <button class="btn-primary" onclick="closeModal('pricing'); openModal('register')">Выбрать тариф</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL: PRIVACY -->
+<div class="modal-overlay" id="modal-privacy">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal('privacy')">✕</button>
+    <h2>Конфиденциальность</h2>
+    <p class="subtitle">Как мы защищаем ваши данные</p>
+    <div style="font-size:14px; color:#555; line-height:1.7; max-height:400px; overflow-y:auto;">
+      <p style="margin-bottom:12px;"><strong>1. Шифрование данных.</strong> Все загруженные документы шифруются при передаче и хранении по стандарту AES-256.</p>
+      <p style="margin-bottom:12px;"><strong>2. Ограниченный доступ.</strong> К вашим документам имеете доступ только вы и назначенные юристы (с вашего согласия).</p>
+      <p style="margin-bottom:12px;"><strong>3. Автоматическое удаление.</strong> Документы удаляются через 90 дней после последнего анализа, если вы не сохраните их в архив.</p>
+      <p style="margin-bottom:12px;"><strong>4. Без передачи третьим лицам.</strong> Мы никогда не передаём ваши данные рекламодателям или партнёрам.</p>
+      <p><strong>5. Соответствие 152-ФЗ.</strong> Обработка персональных данных осуществляется в соответствии с законодательством РФ.</p>
+    </div>
+    <div class="modal-actions">
+      <button class="btn-primary" onclick="closeModal('privacy')" style="width:100%;">Понятно</button>
+    </div>
+  </div>
+</div>
+
+<script>
+  // ===== STATE =====
+  let currentFile = null;
+  let currentTemplate = null;
+  let uploadedDocuments = JSON.parse(localStorage.getItem('hc_documents') || '[]');
+
+  // ===== TOAST =====
+  function showToast(message, type = 'success') {
+    const container = document.getElementById('toastContainer');
+    const toast = document.createElement('div');
+    toast.className = 'toast ' + type;
+    toast.textContent = message;
+    container.appendChild(toast);
+    setTimeout(() => {
+      toast.style.opacity = '0';
+      toast.style.transform = 'translateX(40px)';
+      toast.style.transition = 'all 0.3s';
+      setTimeout(() => toast.remove(), 300);
+    }, 3000);
+  }
+
+  // ===== MODAL =====
+  function openModal(name) {
+    const modal = document.getElementById('modal-' + name);
+    if (modal) modal.classList.add('active');
+  }
+
+  function closeModal(name) {
+    const modal = document.getElementById('modal-' + name);
+    if (modal) modal.classList.remove('active');
+  }
+
+  // Close modal on overlay click
+  document.querySelectorAll('.modal-overlay').forEach(overlay => {
+    overlay.addEventListener('click', (e) => {
+      if (e.target === overlay) {
+        overlay.classList.remove('active');
+      }
+    });
+  });
+
+  // Close on Escape
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') {
+      document.querySelectorAll('.modal-overlay.active').forEach(m => m.classList.remove('active'));
+    }
+  });
+
+  // ===== NAVIGATION =====
+  function showHome() {
+    document.getElementById('homePage').style.display = 'block';
+    document.getElementById('analysisPage').classList.remove('active');
+    document.getElementById('templatesPage').classList.remove('active');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function showTemplatesPage() {
+    document.getElementById('homePage').style.display = 'none';
+    document.getElementById('analysisPage').classList.remove('active');
+    document.getElementById('templatesPage').classList.add('active');
+    renderTemplatesPage();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function showAnalysisPage() {
+    document.getElementById('homePage').style.display = 'none';
+    document.getElementById('templatesPage').classList.remove('active');
+    document.getElementById('analysisPage').classList.add('active');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function scrollToSection(id) {
+    showHome();
+    setTimeout(() => {
+      const el = document.getElementById(id);
+      if (el) el.scrollIntoView({ behavior: 'smooth' });
+    }, 100);
+  }
+
+  // ===== FILE UPLOAD =====
+  const uploadZone = document.getElementById('uploadZone');
+
+  uploadZone.addEventListener('dragover', (e) => {
+    e.preventDefault();
+    uploadZone.classList.add('dragover');
+  });
+
+  uploadZone.addEventListener('dragleave', () => {
+    uploadZone.classList.remove('dragover');
+  });
+
+  uploadZone.addEventListener('drop', (e) => {
+    e.preventDefault();
+    uploadZone.classList.remove('dragover');
+    const file = e.dataTransfer.files[0];
+    if (file) processFile(file);
+  });
+
+  function handleFileSelect(event) {
+    const file = event.target.files[0];
+    if (file) processFile(file);
+  }
+
+  function processFile(file) {
+    const allowed = ['application/pdf', 'application/msword', 'application/vnd.openxmlformats-officedocument.wordprocessingml.document', 'text/plain'];
+    const ext = file.name.split('.').pop().toLowerCase();
+
+    if (!allowed.includes(file.type) && !['pdf','doc','docx','txt'].includes(ext)) {
+      showToast('Неподдерживаемый формат файла', 'error');
+      return;
+    }
+
+    if (file.size > 10 * 1024 * 1024) {
+      showToast('Файл слишком большой (макс. 10 МБ)', 'error');
+      return;
+    }
+
+    currentFile = file;
+    document.getElementById('fileName').textContent = file.name;
+    document.getElementById('fileSize').textContent = formatFileSize(file.size);
+    document.getElementById('uploadedFile').classList.add('active');
+    document.getElementById('analyzeBtn').disabled = false;
+    showToast('Файл загружен', 'success');
+  }
+
+  function removeFile() {
+    currentFile = null;
+    document.getElementById('uploadedFile').classList.remove('active');
+    document.getElementById('fileInput').value = '';
+    document.getElementById('analyzeBtn').disabled = true;
+  }
+
+  function formatFileSize(bytes) {
+    if (bytes < 1024) return bytes + ' Б';
+    if (bytes < 1024 * 1024) return (bytes / 1024).toFixed(1) + ' КБ';
+    return (bytes / (1024 * 1024)).toFixed(1) + ' МБ';
+  }
+
+  // ===== ANALYSIS =====
+  function startAnalysis() {
+    if (!currentFile) return;
+
+    document.getElementById('uploadActions').style.display = 'none';
+    document.getElementById('uploadedFile').style.display = 'none';
+    document.getElementById('uploadZone').style.display = 'none';
+    document.getElementById('analyzingState').classList.add('active');
+
+    const steps = [
+      'Читаем документ...',
+      'Извлекаем текст...',
+      'Анализируем условия...',
+      'Ищем риски...',
+      'Формируем отчёт...'
+    ];
+
+    let step = 0;
+    const interval = setInterval(() => {
+      if (step < steps.length) {
+        document.getElementById('analyzingText').textContent = steps[step];
+        step++;
+      }
+    }, 600);
+
+    setTimeout(() => {
+      clearInterval(interval);
+      closeModal('upload');
+      resetUploadModal();
+      performAnalysis(currentFile.name);
+    }, 3500);
+  }
+
+  function resetUploadModal() {
+    document.getElementById('uploadActions').style.display = 'flex';
+    document.getElementById('uploadedFile').style.display = 'flex';
+    document.getElementById('uploadZone').style.display = 'block';
+    document.getElementById('analyzingState').classList.remove('active');
+    document.getElementById('analyzeBtn').disabled = true;
+    removeFile();
+  }
+
+  function performAnalysis(fileName) {
+    // Simulate analysis results
+    const findings = [
+      { type: 'safe', label: '✓ Безопасно', text: 'Стандартное условие о конфиденциальности сторон.' },
+      { type: 'safe', label: '✓ Безопасно', text: 'Порядок расторжения договора соответствует ГК РФ.' },
+      { type: 'warning', label: '! Внимание', text: 'Срок действия договора превышает обычную практику.' },
+      { type: 'warning', label: '! Внимание', text: 'Отсутствует условие о порядке разрешения споров.' },
+      { type: 'risk', label: '! Риск', text: 'Неограниченная ответственность одной из сторон.' },
+      { type: 'risk', label: '! Риск', text: 'Штрафные санкции могут быть оспорены в суде.' },
+      { type: 'safe', label: '✓ Безопасно', text: 'Условия оплаты соответствуют рыночной практике.' },
+      { type: 'warning', label: '! Внимание', text: 'Неясно определён предмет договора.' }
+    ];
+
+    const safe = findings.filter(f => f.type === 'safe').length;
+    const warning = findings.filter(f => f.type === 'warning').length;
+    const risk = findings.filter(f => f.type === 'risk').length;
+
+    document.getElementById('statSafe').textContent = safe;
+    document.getElementById('statWarning').textContent = warning;
+    document.getElementById('statRisk').textContent = risk;
+    document.getElementById('analysisDocTitle').textContent = fileName;
+    document.getElementById('analysisDocText').textContent =
+      `ДОГОВОР\n\n` +
+      `Настоящий договор заключён между Стороной 1 и Стороной 2.\n\n` +
+      `1. ПРЕДМЕТ ДОГОВОРА\nСтороны обязуются исполнять условия настоящего договора...\n\n` +
+      `2. СРОК ДЕЙСТВИЯ\nДоговор действует в течение 5 (пяти) лет...\n\n` +
+      `3. ОТВЕТСТВЕННОСТЬ СТОРОН\nСторона несёт неограниченную ответственность...\n\n` +
+      `4. ПОРЯДОК РАЗРЕШЕНИЯ СПОРОВ\n[Условие отсутствует]\n\n` +
+      `5. КОНФИДЕНЦИАЛЬНОСТЬ\nСтороны обязуются сохранять конфиденциальность...`;
+
+    const list = document.getElementById('findingsList');
+    list.innerHTML = '';
+    findings.forEach(f => {
+      const item = document.createElement('div');
+      item.className = 'finding-item ' + f.type;
+      item.innerHTML = `<div class="label">${f.label}</div>${f.text}`;
+      list.appendChild(item);
+    });
+
+    // Save to localStorage
+    uploadedDocuments.push({
+      name: fileName,
+      date: new Date().toISOString(),
+      findings: findings
+    });
+    localStorage.setItem('hc_documents', JSON.stringify(uploadedDocuments));
+
+    showAnalysisPage();
+    showToast('Анализ завершён', 'success');
+  }
+
+  function rerunAnalysis() {
+    showToast('Анализ запущен повторно', 'success');
+    const fill = document.getElementById('progressFill');
+    const percent = document.getElementById('progressPercent');
+    fill.style.width = '0%';
+    percent.textContent = '0';
+
+    let p = 0;
+    const interval = setInterval(() => {
+      p += Math.random() * 15;
+      if (p >= 85) {
+        p = 85;
+        clearInterval(interval);
+        showToast('Анализ завершён', 'success');
+      }
+      fill.style.width = p + '%';
+      percent.textContent = Math.round(p);
+    }, 200);
+  }
+
+  // ===== TEMPLATE =====
+  function openTemplateModal(name) {
+    currentTemplate = name;
+    document.getElementById('templateTitle').textContent = 'Шаблон: ' + name;
+    document.getElementById('tplParty1').value = '';
+    document.getElementById('tplParty2').value = '';
+    document.getElementById('tplSubject').value = '';
+    document.getElementById('tplTerm').value = '';
+    document.getElementById('tplPrice').value = '';
+    openModal('template');
+  }
+
+  function generateTemplate() {
+    const p1 = document.getElementById('tplParty1').value.trim();
+    const p2 = document.getElementById('tplParty2').value.trim();
+    const subject = document.getElementById('tplSubject').value.trim();
+
+    if (!p1 || !p2 || !subject) {
+      showToast('Заполните обязательные поля', 'error');
+      return;
+    }
+
+    const docText =
+      `ДОГОВОР: ${currentTemplate.toUpperCase()}\n\n` +
+      `Сторона 1: ${p1}\n` +
+      `Сторона 2: ${p2}\n\n` +
+      `ПРЕДМЕТ: ${subject}\n\n` +
+      `СРОК: ${document.getElementById('tplTerm').value || 'не указан'}\n` +
+      `СУММА: ${document.getElementById('tplPrice').value || 'не указана'}\n\n` +
+      `Дата составления: ${new Date().toLocaleDateString('ru-RU')}\n\n` +
+      `Подписи сторон:\n_________________ / ${p1}\n_________________ / ${p2}`;
+
+    document.getElementById('analysisDocTitle').textContent = currentTemplate + ' (создан)';
+    document.getElementById('analysisDocText').textContent = docText;
+
+    const findings = [
+      { type: 'safe', label: '✓ Безопасно', text: 'Стороны договора указаны корректно.' },
+      { type: 'safe', label: '✓ Безопасно', text: 'Предмет договора описан.' },
+      { type: 'warning', label: '! Внимание', text: 'Рекомендуем уточнить порядок расторжения.' },
+      { type: 'warning', label: '! Внимание', text: 'Добавьте условие о форс-мажоре.' }
+    ];
+
+    document.getElementById('statSafe').textContent = 2;
+    document.getElementById('statWarning').textContent = 2;
+    document.getElementById('statRisk').textContent = 0;
+
+    const list = document.getElementById('findingsList');
+    list.innerHTML = '';
+    findings.forEach(f => {
+      const item = document.createElement('div');
+      item.className = 'finding-item ' + f.type;
+      item.innerHTML = `<div class="label">${f.label}</div>${f.text}`;
+      list.appendChild(item);
+    });
+
+    closeModal('template');
+    showAnalysisPage();
+    showToast('Договор создан', 'success');
+  }
+
+  function renderTemplatesPage() {
+    const templates = [
+      { name: 'Купля-продажа', desc: 'Передача имущества и порядок расчётов' },
+      { name: 'Аренда', desc: 'Срок, арендная плата и обязанности сторон' },
+      { name: 'Неразглашение (NDA)', desc: 'Конфиденциальность и защита информации' },
+      { name: 'Оказание услуг', desc: 'Объём работ, оплата и приёмка результата' },
+      { name: 'Заём', desc: 'Сумма, проценты и порядок возврата' },
+      { name: 'Подряд', desc: 'Выполнение работ по заданию заказчика' },
+      { name: 'Поставка', desc: 'Регулярные поставки товаров' },
+      { name: 'Трудовой договор', desc: 'Отношения работодателя и работника' }
+    ];
+
+    const grid = document.getElementById('templatesPageGrid');
+    grid.innerHTML = '';
+    templates.forEach(t => {
+      const card = document.createElement('div');
+      card.className = 'template-card';
+      card.onclick = () => openTemplateModal(t.name);
+      card.innerHTML = `
+        <div class="template-preview">
+          <div class="mini-doc">
+            <div class="doc-title">${t.name}</div>
+            <div class="doc-subtitle">ШАБЛОН</div>
+            <div class="doc-item"><strong>Готов к заполнению</strong></div>
+            <div class="doc-item">${t.desc}</div>
+          </div>
+        </div>
+        <div class="template-info">
+          <h3>${t.name}</h3>
+          <p>${t.desc}</p>
+          <a class="select-link">Использовать шаблон →</a>
+        </div>
+      `;
+      grid.appendChild(card);
+    });
+  }
+
+  // ===== FORM HANDLERS =====
+  function handleLogin() {
+    const email = document.getElementById('loginEmail').value.trim();
+    const pass = document.getElementById('loginPassword').value;
+    if (!email || !pass) {
+      showToast('Заполните все поля', 'error');
+      return;
+    }
+    closeModal('login');
+    showToast('Вы успешно вошли!', 'success');
+    document.getElementById('loginEmail').value = '';
+    document.getElementById('loginPassword').value = '';
+  }
+
+  function handleRegister() {
+    const name = document.getElementById('regName').value.trim();
+    const email = document.getElementById('regEmail').value.trim();
+    const pass = document.getElementById('regPassword').value;
+    if (!name || !email || !pass) {
+      showToast('Заполните все поля', 'error');
+      return;
+    }
+    if (pass.length < 8) {
+      showToast('Пароль должен содержать минимум 8 символов', 'error');
+      return;
+    }
+    closeModal('register');
+    showToast('Аккаунт создан! Добро пожаловать, ' + name, 'success');
+    document.getElementById('regName').value = '';
+    document.getElementById('regEmail').value = '';
+    document.getElementById('regPassword').value = '';
+  }
+
+  function submitCheck() {
+    const name = document.getElementById('checkName').value.trim();
+    const email = document.getElementById('checkEmail').value.trim();
+    if (!name || !email) {
+      showToast('Заполните имя и email', 'error');
+      return;
+    }
+    closeModal('check');
+    showToast('Заявка отправлена! Мы свяжемся с вами в течение 24 часов', 'success');
+    document.getElementById('checkName').value = '';
+    document.getElementById('checkEmail').value = '';
+    document.getElementById('checkPhone').value = '';
+    document.getElementById('checkComment').value = '';
+  }
+
+  function submitLawyer() {
+    const name = document.getElementById('lawyerName').value.trim();
+    const contact = document.getElementById('lawyerContact').value.trim();
+    const task = document.getElementById('lawyerTask').value.trim();
+    if (!name || !contact || !task) {
+      showToast('Заполните все поля', 'error');
+      return;
+    }
+    closeModal('lawyer');
+    showToast('Заявка отправлена юристу!', 'success');
+    document.getElementById('lawyerName').value = '';
+    document.getElementById('lawyerContact').value = '';
+    document.getElementById('lawyerTask').value = '';
+  }
+
+  function submitBusiness() {
+    const company = document.getElementById('bizCompany').value.trim();
+    const email = document.getElementById('bizEmail').value.trim();
+    if (!company || !email) {
+      showToast('Заполните все поля', 'error');
+      return;
+    }
+    closeModal('business');
+    showToast('Заявка принята! Менеджер свяжется с вами', 'success');
+    document.getElementById('bizCompany').value = '';
+    document.getElementById('bizEmail').value = '';
+  }
+
+  // ===== ACTIONS =====
+  function shareDocument() {
+    if (navigator.share) {
+      navigator.share({ title: 'Honest Contract', text: 'Проверь договор перед подписанием', url: window.location.href });
+    } else {
+      navigator.clipboard.writeText(window.location.href);
+      showToast('Ссылка скопирована в буфер обмена', 'success');
+    }
+  }
+
+  function downloadDocument() {
+    const text = document.getElementById('analysisDocText').textContent;
+    const blob = new Blob([text], { type: 'text/plain;charset=utf-8' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = 'document_analysis.txt';
+    a.click();
+    URL.revokeObjectURL(url);
+    showToast('Документ скачан', 'success');
+  }
+
+  function downloadAnalysis() {
+    const title = document.getElementById('analysisDocTitle').textContent;
+    const text = document.getElementById('analysisDocText').textContent;
+    const safe = document.getElementById('statSafe').textContent;
+    const warning = document.getElementById('statWarning').textContent;
+    const risk = document.getElementById('statRisk').textContent;
+
+    const report =
+      `ОТЧЁТ АНАЛИЗА ДОГОВОРА\n` +
+      `========================\n\n` +
+      `Документ: ${title}\n` +
+      `Дата: ${new Date().toLocaleString('ru-RU')}\n\n` +
+      `РЕЗУЛЬТАТЫ:\n` +
+      `• Безопасных пунктов: ${safe}\n` +
+      `• Требуют внимания: ${warning}\n` +
+      `• Рисков: ${risk}\n\n` +
+      `СОДЕРЖИМОЕ ДОКУМЕНТА:\n` +
+      `------------------------\n` +
+      text;
+
+    const blob = new Blob([report], { type: 'text/plain;charset=utf-8' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = 'analysis_report.txt';
+    a.click();
+    URL.revokeObjectURL(url);
+    showToast('Отчёт скачан', 'success');
+  }
+
+  // Initial render
+  renderTemplatesPage();
+</script>
 
 </body>
 </html>
