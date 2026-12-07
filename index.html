@@ -1,0 +1,999 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Honest Contract</title>
+<style>
+  *, *::before, *::after {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+    color: #1a1a2e;
+    background: #fff;
+    line-height: 1.5;
+  }
+
+  /* ===== HEADER ===== */
+  header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 16px 48px;
+    background: #fff;
+    border-bottom: 1px solid #eee;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+
+  .logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 20px;
+    font-weight: 700;
+    color: #1a1a2e;
+    text-decoration: none;
+  }
+
+  .logo-icon {
+    width: 32px;
+    height: 32px;
+    background: #1a1a2e;
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .logo-icon svg {
+    width: 18px;
+    height: 18px;
+    fill: #fff;
+  }
+
+  nav {
+    display: flex;
+    align-items: center;
+    gap: 32px;
+  }
+
+  nav a {
+    text-decoration: none;
+    color: #555;
+    font-size: 15px;
+    transition: color 0.2s;
+  }
+
+  nav a:hover {
+    color: #1a1a2e;
+  }
+
+  .header-actions {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+
+  .btn-login {
+    text-decoration: none;
+    color: #1a1a2e;
+    font-size: 15px;
+    font-weight: 500;
+  }
+
+  .btn-primary {
+    background: #1a1a2e;
+    color: #fff;
+    border: none;
+    padding: 10px 24px;
+    border-radius: 8px;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    text-decoration: none;
+    transition: background 0.2s;
+  }
+
+  .btn-primary:hover {
+    background: #2d2d4e;
+  }
+
+  /* ===== HERO ===== */
+  .hero {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    padding: 64px 48px 80px;
+    gap: 48px;
+    max-width: 1280px;
+    margin: 0 auto;
+  }
+
+  .hero-content {
+    flex: 1;
+    max-width: 520px;
+    padding-top: 20px;
+  }
+
+  .hero-content h1 {
+    font-size: 48px;
+    font-weight: 800;
+    line-height: 1.15;
+    color: #1a1a2e;
+    margin-bottom: 24px;
+  }
+
+  .hero-content p {
+    font-size: 17px;
+    color: #666;
+    line-height: 1.6;
+    margin-bottom: 36px;
+  }
+
+  .btn-find {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: #1a1a2e;
+    color: #fff;
+    border: none;
+    padding: 14px 28px;
+    border-radius: 10px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    text-decoration: none;
+    transition: background 0.2s;
+  }
+
+  .btn-find:hover {
+    background: #2d2d4e;
+  }
+
+  .btn-find .arrow {
+    font-size: 20px;
+  }
+
+  /* Hero Card */
+  .hero-card {
+    flex: 1;
+    max-width: 560px;
+    background: #fff;
+    border: 1px solid #e0e0e0;
+    border-radius: 16px;
+    padding: 28px;
+    box-shadow: 0 4px 24px rgba(0,0,0,0.06);
+  }
+
+  .hero-card-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 20px;
+  }
+
+  .hero-card-title {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 15px;
+    font-weight: 700;
+  }
+
+  .hero-card-title .doc-icon {
+    width: 28px;
+    height: 28px;
+    background: #f0f0f0;
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+  }
+
+  .hero-card-actions {
+    display: flex;
+    gap: 8px;
+  }
+
+  .hero-card-actions button {
+    padding: 6px 16px;
+    border-radius: 6px;
+    font-size: 13px;
+    border: 1px solid #ddd;
+    background: #fff;
+    cursor: pointer;
+    color: #555;
+  }
+
+  .hero-card-actions button.analyze {
+    background: #1a1a2e;
+    color: #fff;
+    border-color: #1a1a2e;
+  }
+
+  .progress-label {
+    font-size: 13px;
+    color: #888;
+    margin-bottom: 8px;
+  }
+
+  .progress-bar {
+    height: 6px;
+    background: #e8e8e8;
+    border-radius: 3px;
+    margin-bottom: 24px;
+    overflow: hidden;
+  }
+
+  .progress-bar-fill {
+    height: 100%;
+    width: 85%;
+    background: #4a9;
+    border-radius: 3px;
+  }
+
+  .analysis-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+
+  .analysis-item {
+    padding: 14px;
+    border-radius: 10px;
+    font-size: 13px;
+    line-height: 1.5;
+  }
+
+  .analysis-item.safe {
+    background: #e8f5e9;
+    color: #2e7d32;
+  }
+
+  .analysis-item.warning {
+    background: #fff8e1;
+    color: #f57f17;
+  }
+
+  .analysis-item.risk {
+    background: #fce4ec;
+    color: #c62828;
+  }
+
+  .analysis-item .label {
+    font-weight: 700;
+    font-size: 13px;
+    margin-bottom: 4px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .analysis-item .label .icon {
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 11px;
+    font-weight: 700;
+    color: #fff;
+  }
+
+  .analysis-item.safe .label .icon { background: #2e7d32; }
+  .analysis-item.warning .label .icon { background: #f57f17; }
+  .analysis-item.risk .label .icon { background: #c62828; }
+
+  /* ===== FEATURES ===== */
+  .features {
+    background: #f5f5f7;
+    padding: 64px 48px 80px;
+  }
+
+  .features-inner {
+    max-width: 1280px;
+    margin: 0 auto;
+  }
+
+  .features h2 {
+    font-size: 32px;
+    font-weight: 800;
+    margin-bottom: 32px;
+    color: #1a1a2e;
+  }
+
+  .features-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+  }
+
+  .feature-card {
+    background: #fff;
+    border-radius: 16px;
+    padding: 32px;
+    border: 1px solid #eee;
+  }
+
+  .feature-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 20px;
+    font-size: 22px;
+  }
+
+  .feature-icon.green { background: #e8f5e9; color: #2e7d32; }
+  .feature-icon.orange { background: #fff3e0; color: #e65100; }
+  .feature-icon.red { background: #fce4ec; color: #c62828; }
+
+  .feature-card h3 {
+    font-size: 18px;
+    font-weight: 700;
+    margin-bottom: 12px;
+    color: #1a1a2e;
+  }
+
+  .feature-card p {
+    font-size: 14px;
+    color: #777;
+    line-height: 1.6;
+  }
+
+  /* ===== TEMPLATES ===== */
+  .templates {
+    padding: 80px 48px;
+    max-width: 1280px;
+    margin: 0 auto;
+  }
+
+  .templates .section-label {
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: #888;
+    margin-bottom: 12px;
+  }
+
+  .templates h2 {
+    font-size: 36px;
+    font-weight: 800;
+    margin-bottom: 12px;
+    color: #1a1a2e;
+  }
+
+  .templates > .templates-subtitle {
+    font-size: 16px;
+    color: #777;
+    margin-bottom: 40px;
+  }
+
+  .templates-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 20px;
+    margin-bottom: 32px;
+  }
+
+  .template-card {
+    border: 1px solid #e0e0e0;
+    border-radius: 14px;
+    overflow: hidden;
+    transition: box-shadow 0.2s;
+  }
+
+  .template-card:hover {
+    box-shadow: 0 4px 16px rgba(0,0,0,0.08);
+  }
+
+  .template-preview {
+    padding: 20px;
+    background: #fafafa;
+    min-height: 140px;
+  }
+
+  .template-preview .mini-doc {
+    background: #fff;
+    border: 1px solid #eee;
+    border-radius: 8px;
+    padding: 14px;
+    font-size: 10px;
+    line-height: 1.5;
+    color: #555;
+  }
+
+  .template-preview .mini-doc .doc-title {
+    font-size: 11px;
+    font-weight: 700;
+    color: #1a1a2e;
+    margin-bottom: 2px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+
+  .template-preview .mini-doc .doc-subtitle {
+    font-size: 9px;
+    color: #999;
+    margin-bottom: 8px;
+  }
+
+  .template-preview .mini-doc .doc-item {
+    font-size: 9px;
+    color: #888;
+    margin-bottom: 4px;
+  }
+
+  .template-preview .mini-doc .doc-item strong {
+    color: #555;
+  }
+
+  .template-info {
+    padding: 16px 20px 20px;
+  }
+
+  .template-info h3 {
+    font-size: 16px;
+    font-weight: 700;
+    margin-bottom: 6px;
+    color: #1a1a2e;
+  }
+
+  .template-info p {
+    font-size: 13px;
+    color: #888;
+    line-height: 1.5;
+    margin-bottom: 14px;
+  }
+
+  .template-info .select-link {
+    font-size: 14px;
+    font-weight: 600;
+    color: #1a1a2e;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+  }
+
+  .template-info .select-link:hover {
+    color: #444;
+  }
+
+  .templates-footer {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+  }
+
+  .btn-outline {
+    display: inline-flex;
+    align-items: center;
+    padding: 12px 24px;
+    border: 1px solid #ddd;
+    border-radius: 10px;
+    background: #fff;
+    font-size: 15px;
+    font-weight: 600;
+    color: #1a1a2e;
+    cursor: pointer;
+    text-decoration: none;
+    transition: background 0.2s;
+  }
+
+  .btn-outline:hover {
+    background: #f5f5f5;
+  }
+
+  .templates-footer .note {
+    font-size: 14px;
+    color: #999;
+  }
+
+  /* ===== CTA SECTION ===== */
+  .cta-section {
+    padding: 0 48px 80px;
+    max-width: 1280px;
+    margin: 0 auto;
+  }
+
+  .cta-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+  }
+
+  .cta-card {
+    border-radius: 16px;
+    padding: 40px;
+  }
+
+  .cta-card.light {
+    background: #fff;
+    border: 1px solid #e0e0e0;
+  }
+
+  .cta-card.dark {
+    background: #1a1a2e;
+    color: #fff;
+  }
+
+  .cta-card .cta-label {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    margin-bottom: 16px;
+  }
+
+  .cta-card.light .cta-label { color: #888; }
+  .cta-card.dark .cta-label { color: rgba(255,255,255,0.6); }
+
+  .cta-card h2 {
+    font-size: 28px;
+    font-weight: 800;
+    margin-bottom: 16px;
+    line-height: 1.2;
+  }
+
+  .cta-card.light h2 { color: #1a1a2e; }
+  .cta-card.dark h2 { color: #fff; }
+
+  .cta-card p {
+    font-size: 15px;
+    line-height: 1.6;
+    margin-bottom: 28px;
+  }
+
+  .cta-card.light p { color: #777; }
+  .cta-card.dark p { color: rgba(255,255,255,0.7); }
+
+  .cta-actions {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+
+  .btn-dark {
+    background: #1a1a2e;
+    color: #fff;
+    border: none;
+    padding: 14px 28px;
+    border-radius: 10px;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    text-decoration: none;
+    transition: background 0.2s;
+  }
+
+  .btn-dark:hover {
+    background: #2d2d4e;
+  }
+
+  .btn-white {
+    background: #fff;
+    color: #1a1a2e;
+    border: none;
+    padding: 14px 28px;
+    border-radius: 10px;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    text-decoration: none;
+    transition: background 0.2s;
+  }
+
+  .btn-white:hover {
+    background: #f0f0f0;
+  }
+
+  .cta-card.dark .cta-link {
+    color: rgba(255,255,255,0.7);
+    font-size: 14px;
+    text-decoration: none;
+  }
+
+  .cta-card.dark .cta-link:hover {
+    color: #fff;
+  }
+
+  /* ===== STEPS ===== */
+  .steps {
+    padding: 80px 48px;
+    max-width: 1280px;
+    margin: 0 auto;
+  }
+
+  .steps h2 {
+    font-size: 32px;
+    font-weight: 800;
+    margin-bottom: 48px;
+    color: #1a1a2e;
+  }
+
+  .steps-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 48px;
+    margin-bottom: 40px;
+  }
+
+  .step {
+    display: flex;
+    gap: 20px;
+  }
+
+  .step-number {
+    font-size: 28px;
+    font-weight: 800;
+    color: #4a9;
+    min-width: 40px;
+  }
+
+  .step h3 {
+    font-size: 18px;
+    font-weight: 700;
+    margin-bottom: 8px;
+    color: #1a1a2e;
+  }
+
+  .step p {
+    font-size: 14px;
+    color: #888;
+    line-height: 1.6;
+  }
+
+  .steps-note {
+    font-size: 14px;
+    color: #999;
+    border-top: 1px solid #eee;
+    padding-top: 24px;
+  }
+
+  /* ===== FOOTER ===== */
+  footer {
+    background: #1a1a2e;
+    color: #fff;
+    padding: 48px 48px 32px;
+  }
+
+  .footer-inner {
+    max-width: 1280px;
+    margin: 0 auto;
+  }
+
+  .footer-top {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 40px;
+  }
+
+  .footer-brand h3 {
+    font-size: 20px;
+    font-weight: 700;
+    margin-bottom: 8px;
+  }
+
+  .footer-brand p {
+    font-size: 14px;
+    color: rgba(255,255,255,0.6);
+  }
+
+  .footer-links {
+    display: flex;
+    gap: 80px;
+  }
+
+  .footer-col h4 {
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 16px;
+    color: rgba(255,255,255,0.9);
+  }
+
+  .footer-col a {
+    display: block;
+    font-size: 14px;
+    color: rgba(255,255,255,0.6);
+    text-decoration: none;
+    margin-bottom: 12px;
+    transition: color 0.2s;
+  }
+
+  .footer-col a:hover {
+    color: #fff;
+  }
+
+  .footer-bottom {
+    display: flex;
+    justify-content: space-between;
+    border-top: 1px solid rgba(255,255,255,0.1);
+    padding-top: 24px;
+    font-size: 13px;
+    color: rgba(255,255,255,0.4);
+  }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+  <a href="#" class="logo">
+    <div class="logo-icon">
+      <svg viewBox="0 0 24 24"><path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4z"/></svg>
+    </div>
+    Honest Contract
+  </a>
+  <nav>
+    <a href="#">Возможности</a>
+    <a href="#">Тарифы</a>
+    <a href="#">Как это работает</a>
+    <a href="#">Шаблоны</a>
+    <a href="#">Для бизнеса</a>
+  </nav>
+  <div class="header-actions">
+    <a href="#" class="btn-login">Войти</a>
+    <a href="#" class="btn-primary">Начать</a>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-content">
+    <h1>Проверь договор перед подписанием</h1>
+    <p>Разбираем сложные пункты на простые условия. Найди риски и скачай безопасный шаблон за 2 минуты.</p>
+    <a href="#" class="btn-find">Найти договор <span class="arrow">→</span></a>
+  </div>
+  <div class="hero-card">
+    <div class="hero-card-header">
+      <div class="hero-card-title">
+        <span class="doc-icon">📄</span>
+        Соглашение о неразглашении
+      </div>
+      <div class="hero-card-actions">
+        <button>Поделиться</button>
+        <button>Скачать</button>
+        <button class="analyze">Анализ</button>
+      </div>
+    </div>
+    <div class="progress-label">Анализ завершён на 85%</div>
+    <div class="progress-bar">
+      <div class="progress-bar-fill"></div>
+    </div>
+    <div class="analysis-grid">
+      <div class="analysis-item safe">
+        <div class="label"><span class="icon">✓</span> Безопасно</div>
+        Получающая сторона обязуется хранить полученную информацию в тайне в течение всего срока действия соглашения.
+      </div>
+      <div class="analysis-item safe">
+        <div class="label"><span class="icon">✓</span> Безопасно</div>
+        Обычное условие о неразглашении.
+      </div>
+      <div class="analysis-item warning">
+        <div class="label"><span class="icon">!</span> Внимание</div>
+        Соглашение действует в течение пяти (5) лет с даты первоначального раскрытия информации.
+      </div>
+      <div class="analysis-item warning">
+        <div class="label"><span class="icon">!</span> Внимание</div>
+        Срок 5 лет — дольше обычного.
+      </div>
+      <div class="analysis-item risk">
+        <div class="label"><span class="icon">!</span> Риск</div>
+        Получающая сторона отвечает за косвенные, случайные и последующие убытки из-за нарушения этого договора.
+      </div>
+      <div class="analysis-item risk">
+        <div class="label"><span class="icon">!</span> Риск</div>
+        Неограниченная ответственность.
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURES -->
+<section class="features">
+  <div class="features-inner">
+    <h2>Работайте с договорами проще</h2>
+    <div class="features-grid">
+      <div class="feature-card">
+        <div class="feature-icon green">🔍</div>
+        <h3>Умный анализ условий</h3>
+        <p>Мгновенно находите скрытые риски и необычные условия в документах.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon orange">💬</div>
+        <h3>Объяснения простым языком</h3>
+        <p>Понятные объяснения без сложных терминов для каждого пункта.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon red">✍️</div>
+        <h3>Защищённая электронная подпись</h3>
+        <p>Безопасно подписывайте договоры юридически значимой электронной подписью.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TEMPLATES -->
+<section class="templates">
+  <div class="section-label">ШАБЛОНЫ ДОГОВОРОВ</div>
+  <h2>Нужный договор — под рукой</h2>
+  <p class="templates-subtitle">Выберите основу для сделки. Условия и реквизиты можно адаптировать под вашу ситуацию.</p>
+
+  <div class="templates-grid">
+    <div class="template-card">
+      <div class="template-preview">
+        <div class="mini-doc">
+          <div class="doc-title">Договор купли-продажи</div>
+          <div class="doc-subtitle">ОБРАЗЕЦ</div>
+          <div class="doc-item"><strong>1. Предмет договора</strong></div>
+          <div class="doc-item">Продавец передаёт имущество, а покупатель принимает и оплачивает его.</div>
+        </div>
+      </div>
+      <div class="template-info">
+        <h3>Купля-продажа</h3>
+        <p>Передача имущества и порядок расчётов</p>
+        <a href="#" class="select-link">Выбрать шаблон →</a>
+      </div>
+    </div>
+
+    <div class="template-card">
+      <div class="template-preview">
+        <div class="mini-doc">
+          <div class="doc-title">Договор аренды</div>
+          <div class="doc-subtitle">ОБРАЗЕЦ</div>
+          <div class="doc-item"><strong>1. Объект аренды</strong></div>
+          <div class="doc-item">Арендодатель передаёт объект во временное пользование на согласованный срок.</div>
+        </div>
+      </div>
+      <div class="template-info">
+        <h3>Аренда</h3>
+        <p>Срок, арендная плата и обязанности сторон</p>
+        <a href="#" class="select-link">Выбрать шаблон →</a>
+      </div>
+    </div>
+
+    <div class="template-card">
+      <div class="template-preview">
+        <div class="mini-doc">
+          <div class="doc-title">Соглашение о неразглашении</div>
+          <div class="doc-subtitle">ОБРАЗЕЦ</div>
+          <div class="doc-item"><strong>1. Конфиденциальность</strong></div>
+          <div class="doc-item">Стороны определяют состав информации и порядок её использования.</div>
+        </div>
+      </div>
+      <div class="template-info">
+        <h3>Неразглашение (NDA)</h3>
+        <p>Конфиденциальность и защита информации</p>
+        <a href="#" class="select-link">Выбрать шаблон →</a>
+      </div>
+    </div>
+
+    <div class="template-card">
+      <div class="template-preview">
+        <div class="mini-doc">
+          <div class="doc-title">Договор оказания услуг</div>
+          <div class="doc-subtitle">ОБРАЗЕЦ</div>
+          <div class="doc-item"><strong>1. Предмет договора</strong></div>
+          <div class="doc-item">Исполнитель оказывает услуги по заданию заказчика на согласованных условиях.</div>
+        </div>
+      </div>
+      <div class="template-info">
+        <h3>Оказание услуг</h3>
+        <p>Объём работ, оплата и приёмка результата</p>
+        <a href="#" class="select-link">Выбрать шаблон →</a>
+      </div>
+    </div>
+
+    <div class="template-card">
+      <div class="template-preview">
+        <div class="mini-doc">
+          <div class="doc-title">Договор займа</div>
+          <div class="doc-subtitle">ОБРАЗЕЦ</div>
+          <div class="doc-item"><strong>1. Сумма займа</strong></div>
+          <div class="doc-item">Стороны согласуют сумму, срок передачи и порядок возврата денежных средств.</div>
+        </div>
+      </div>
+      <div class="template-info">
+        <h3>Заём</h3>
+        <p>Сумма, проценты и порядок возврата</p>
+        <a href="#" class="select-link">Выбрать шаблон →</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="templates-footer">
+    <a href="#" class="btn-outline">Открыть каталог шаблонов</a>
+    <span class="note">5 видов договоров • Редактируемые документы</span>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section">
+  <div class="cta-grid">
+    <div class="cta-card light">
+      <div class="cta-label">У вас уже есть договор</div>
+      <h2>Проверьте документ перед подписанием</h2>
+      <p>Юрист разберёт условия, отметит спорные пункты и предложит формулировки для защиты ваших интересов.</p>
+      <a href="#" class="btn-dark">Заказать проверку документа</a>
+    </div>
+    <div class="cta-card dark">
+      <div class="cta-label">Договор под вашу ситуацию</div>
+      <h2>Нужен договор под вашу задачу?</h2>
+      <p>Обсудите сделку с юристом и закажите составление договора с учётом ваших условий и договорённостей.</p>
+      <div class="cta-actions">
+        <a href="#" class="btn-white">Связаться с юристом</a>
+        <a href="#" class="cta-link">Для составления договора</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STEPS -->
+<section class="steps">
+  <h2>От шаблона до вашей версии договора</h2>
+  <div class="steps-grid">
+    <div class="step">
+      <div class="step-number">01</div>
+      <div>
+        <h3>Выберите основу</h3>
+        <p>Найдите подходящий тип договора в каталоге шаблонов.</p>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-number">02</div>
+      <div>
+        <h3>Заполните условия</h3>
+        <p>Укажите стороны, предмет сделки, сроки и порядок расчётов.</p>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-number">03</div>
+      <div>
+        <h3>Уточните риски</h3>
+        <p>Если сделка нестандартная, обратитесь за помощью к юристу.</p>
+      </div>
+    </div>
+  </div>
+  <p class="steps-note">Шаблон — отправная точка, а не гарантия юридической безопасности. Проверьте применимость условий к вашей сделке.</p>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <h3>Honest Contract</h3>
+        <p>Понятные договоры. Взвешенные решения.</p>
+      </div>
+      <div class="footer-links">
+        <div class="footer-col">
+          <h4>Каталог шаблонов</h4>
+          <a href="#">Помощь юриста</a>
+        </div>
+        <div class="footer-col">
+          <h4>Проверка документа</h4>
+          <a href="#">Конфиденциальность</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Honest Contract</span>
+      <span>Информация на сайте не заменяет юридическую консультацию.</span>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
