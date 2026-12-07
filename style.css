@@ -1,3 +1,4 @@
+/* ===== RESET ===== */
 *, *::before, *::after {
   margin: 0;
   padding: 0;
@@ -76,8 +77,8 @@ nav a:hover {
   gap: 16px;
 }
 
+/* ===== BUTTONS ===== */
 .btn-login {
-  text-decoration: none;
   color: #1a1a2e;
   font-size: 15px;
   font-weight: 500;
@@ -103,6 +104,125 @@ nav a:hover {
 
 .btn-primary:hover {
   background: #2d2d4e;
+}
+
+.btn-primary:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.btn-find {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background: #1a1a2e;
+  color: #fff;
+  border: none;
+  padding: 14px 28px;
+  border-radius: 10px;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s;
+  font-family: inherit;
+}
+
+.btn-find:hover {
+  background: #2d2d4e;
+}
+
+.btn-find .arrow {
+  font-size: 20px;
+}
+
+.btn-outline {
+  display: inline-flex;
+  align-items: center;
+  padding: 12px 24px;
+  border: 1px solid #ddd;
+  border-radius: 10px;
+  background: #fff;
+  font-size: 15px;
+  font-weight: 600;
+  color: #1a1a2e;
+  cursor: pointer;
+  transition: background 0.2s;
+  font-family: inherit;
+}
+
+.btn-outline:hover {
+  background: #f5f5f5;
+}
+
+.btn-dark {
+  background: #1a1a2e;
+  color: #fff;
+  border: none;
+  padding: 14px 28px;
+  border-radius: 10px;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s;
+  font-family: inherit;
+}
+
+.btn-dark:hover {
+  background: #2d2d4e;
+}
+
+.btn-white {
+  background: #fff;
+  color: #1a1a2e;
+  border: none;
+  padding: 14px 28px;
+  border-radius: 10px;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s;
+  font-family: inherit;
+}
+
+.btn-white:hover {
+  background: #f0f0f0;
+}
+
+.btn-secondary {
+  padding: 12px 24px;
+  background: #f0f0f0;
+  color: #1a1a2e;
+  border: none;
+  border-radius: 8px;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  font-family: inherit;
+  transition: background 0.2s;
+}
+
+.btn-secondary:hover {
+  background: #e0e0e0;
+}
+
+.btn-analyze {
+  padding: 6px 16px;
+  border-radius: 6px;
+  font-size: 13px;
+  border: 1px solid #1a1a2e;
+  background: #1a1a2e;
+  color: #fff;
+  cursor: pointer;
+  font-family: inherit;
+  transition: background 0.2s;
+}
+
+.btn-analyze:hover {
+  background: #2d2d4e;
+}
+
+.full-width {
+  width: 100%;
 }
 
 /* ===== HERO ===== */
@@ -135,31 +255,6 @@ nav a:hover {
   color: #666;
   line-height: 1.6;
   margin-bottom: 36px;
-}
-
-.btn-find {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  background: #1a1a2e;
-  color: #fff;
-  border: none;
-  padding: 14px 28px;
-  border-radius: 10px;
-  font-size: 16px;
-  font-weight: 600;
-  cursor: pointer;
-  text-decoration: none;
-  transition: background 0.2s;
-  font-family: inherit;
-}
-
-.btn-find:hover {
-  background: #2d2d4e;
-}
-
-.btn-find .arrow {
-  font-size: 20px;
 }
 
 /* Hero Card */
@@ -220,16 +315,6 @@ nav a:hover {
 
 .hero-card-actions button:hover {
   background: #f5f5f5;
-}
-
-.hero-card-actions button.analyze {
-  background: #1a1a2e;
-  color: #fff;
-  border-color: #1a1a2e;
-}
-
-.hero-card-actions button.analyze:hover {
-  background: #2d2d4e;
 }
 
 .progress-label {
@@ -378,7 +463,7 @@ nav a:hover {
   color: #1a1a2e;
 }
 
-.templates > .templates-subtitle {
+.templates-subtitle {
   font-size: 16px;
   color: #777;
   margin-bottom: 40px;
@@ -479,26 +564,6 @@ nav a:hover {
   gap: 24px;
 }
 
-.btn-outline {
-  display: inline-flex;
-  align-items: center;
-  padding: 12px 24px;
-  border: 1px solid #ddd;
-  border-radius: 10px;
-  background: #fff;
-  font-size: 15px;
-  font-weight: 600;
-  color: #1a1a2e;
-  cursor: pointer;
-  text-decoration: none;
-  transition: background 0.2s;
-  font-family: inherit;
-}
-
-.btn-outline:hover {
-  background: #f5f5f5;
-}
-
 .templates-footer .note {
   font-size: 14px;
   color: #999;
@@ -569,50 +634,14 @@ nav a:hover {
   flex-wrap: wrap;
 }
 
-.btn-dark {
-  background: #1a1a2e;
-  color: #fff;
-  border: none;
-  padding: 14px 28px;
-  border-radius: 10px;
-  font-size: 15px;
-  font-weight: 600;
-  cursor: pointer;
-  text-decoration: none;
-  transition: background 0.2s;
-  font-family: inherit;
-}
-
-.btn-dark:hover {
-  background: #2d2d4e;
-}
-
-.btn-white {
-  background: #fff;
-  color: #1a1a2e;
-  border: none;
-  padding: 14px 28px;
-  border-radius: 10px;
-  font-size: 15px;
-  font-weight: 600;
-  cursor: pointer;
-  text-decoration: none;
-  transition: background 0.2s;
-  font-family: inherit;
-}
-
-.btn-white:hover {
-  background: #f0f0f0;
-}
-
-.cta-card.dark .cta-link {
+.cta-link {
   color: rgba(255,255,255,0.7);
   font-size: 14px;
   text-decoration: none;
   cursor: pointer;
 }
 
-.cta-card.dark .cta-link:hover {
+.cta-link:hover {
   color: #fff;
 }
 
@@ -867,19 +896,6 @@ footer {
 .modal-actions .btn-secondary {
   flex: 1;
   min-width: 140px;
-  padding: 12px 24px;
-  background: #f0f0f0;
-  color: #1a1a2e;
-  border: none;
-  border-radius: 8px;
-  font-size: 15px;
-  font-weight: 600;
-  cursor: pointer;
-  font-family: inherit;
-}
-
-.modal-actions .btn-secondary:hover {
-  background: #e0e0e0;
 }
 
 /* ===== UPLOAD ZONE ===== */
@@ -920,6 +936,10 @@ footer {
   color: #1a1a2e;
   font-weight: 600;
   text-decoration: underline;
+}
+
+.upload-zone input[type="file"] {
+  display: none;
 }
 
 .uploaded-file {
@@ -1056,6 +1076,12 @@ footer {
   margin-bottom: 32px;
   flex-wrap: wrap;
   gap: 16px;
+}
+
+.analysis-page-actions {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
 }
 
 .back-link {
@@ -1196,6 +1222,71 @@ footer {
 
 .templates-page .template-card {
   cursor: pointer;
+}
+
+.page-title {
+  font-size: 32px;
+  font-weight: 800;
+  margin-bottom: 8px;
+}
+
+.page-subtitle {
+  color: #777;
+  margin-bottom: 32px;
+}
+
+/* ===== PRICING ===== */
+.pricing-plans {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.pricing-plan {
+  padding: 20px;
+  border: 2px solid #e0e0e0;
+  border-radius: 12px;
+}
+
+.pricing-plan.featured {
+  border-color: #1a1a2e;
+  background: #f5f5fa;
+}
+
+.pricing-name {
+  font-weight: 700;
+  font-size: 18px;
+}
+
+.pricing-desc {
+  color: #888;
+  font-size: 14px;
+  margin: 8px 0;
+}
+
+.pricing-price {
+  font-size: 24px;
+  font-weight: 800;
+}
+
+.pricing-period {
+  font-size: 14px;
+  font-weight: 400;
+  color: #888;
+}
+
+/* ===== PRIVACY ===== */
+.privacy-text {
+  font-size: 14px;
+  color: #555;
+  line-height: 1.7;
+  max-height: 400px;
+  overflow-y: auto;
+}
+
+.privacy-text p {
+  margin-bottom: 12px;
 }
 
 /* ===== RESPONSIVE ===== */
